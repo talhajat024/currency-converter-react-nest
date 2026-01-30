@@ -1,6 +1,7 @@
 import axios from 'axios';
 
-const API_BASE = 'http://localhost:3000/currency';
+// Use environment variable, fallback to localhost for dev
+const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:3000/currency';
 
 export const getCurrencies = () =>
   axios.get(`${API_BASE}/list`);
